@@ -58424,6 +58424,422 @@
                     }
                 ]
             }
+        },
+        {
+            "type": "Microsoft.OperationalInsights/workspaces/tables",
+            "apiVersion": "2022-10-01",
+            "name": "[concat(parameters('workspace'), '/Corelight_v3_investigator_alert_export_CL')]",
+            "dependsOn": [],
+            "properties": {
+                "plan": "Analytics",
+                "schema": {
+                    "name": "Corelight_v3_investigator_alert_export_CL",
+                    "columns": [
+                        {
+                            "name": "TimeGenerated",
+                            "type": "dateTime"
+                        },
+                        {
+                            "name": "alert_id",
+                            "type": "string"
+                        },
+                        {
+                            "name": "alert_to_detection_url",
+                            "type": "string"
+                        },
+                        {
+                            "name": "alert_entity",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "alert_info",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "alert_keys",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "alert_timestamp",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "detection_method",
+                            "type": "string"
+                        },
+                        {
+                            "name": "event_ids",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "false_positive",
+                            "type": "boolean"
+                        },
+                        {
+                            "name": "mitre_tactics",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "mitre_techniques",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "related_entities",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "related_alert_entities",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "score",
+                            "type": "int"
+                        },
+                        {
+                            "name": "severity",
+                            "type": "real"
+                        },
+                        {
+                            "name": "tenant",
+                            "type": "string"
+                        },
+                        {
+                            "name": "anomaly",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "ml",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "notice",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "suricata_corelight",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "yara_corelight",
+                            "type": "dynamic"
+                        }
+                    ]
+                },
+                "retentionInDays": -1,
+                "totalRetentionInDays": -1
+            }
+        },
+        {
+            "type": "Microsoft.Insights/dataCollectionRules",
+            "apiVersion": "2023-03-11",
+            "name": "[concat('dcr-corelight-', variables('workspaceDcr'), '-investigator_alert_export')]",
+            "location": "[parameters('workspace-location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Insights/dataCollectionEndpoints', concat('dce-corelight-', variables('workspaceDcr')))]",
+                "[resourceId('Microsoft.OperationalInsights/workspaces/tables', parameters('workspace'), 'Corelight_v3_investigator_alert_export_CL')]"
+            ],
+            "tags": {
+                "corelight-log-type": "investigator_alert_export",
+                "solution": "Corelight"
+            },
+            "kind": "Direct",
+            "properties": {
+                "dataCollectionEndpointId": "[resourceId('Microsoft.Insights/dataCollectionEndpoints', concat('dce-corelight-', variables('workspaceDcr')))]",
+                "streamDeclarations": {
+                    "Custom-Corelight_v3_investigator_alert_export_CL": {
+                        "columns": [
+                            {
+                                "name": "alert_id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "alert_to_detection_url",
+                                "type": "string"
+                            },
+                            {
+                                "name": "alert_entity",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "alert_info",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "alert_keys",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "alert_timestamp",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "detection_method",
+                                "type": "string"
+                            },
+                            {
+                                "name": "event_ids",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "false_positive",
+                                "type": "boolean"
+                            },
+                            {
+                                "name": "mitre_tactics",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "mitre_techniques",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "related_entities",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "related_alert_entities",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "score",
+                                "type": "int"
+                            },
+                            {
+                                "name": "severity",
+                                "type": "real"
+                            },
+                            {
+                                "name": "tenant",
+                                "type": "string"
+                            },
+                            {
+                                "name": "anomaly",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "ml",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "notice",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "suricata_corelight",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "yara_corelight",
+                                "type": "dynamic"
+                            }
+                        ]
+                    }
+                },
+                "destinations": {
+                    "logAnalytics": [
+                        {
+                            "workspaceResourceId": "[parameters('resourceId')]",
+                            "name": "workspace"
+                        }
+                    ]
+                },
+                "dataFlows": [
+                    {
+                        "streams": [
+                            "Custom-Corelight_v3_investigator_alert_export_CL"
+                        ],
+                        "destinations": [
+                            "workspace"
+                        ],
+                        "transformKql": "source | extend TimeGenerated = iff(isnotnull(alert_timestamp.observed), unixtime_seconds_todatetime(todouble(alert_timestamp.observed)), now())",
+                        "outputStream": "Custom-Corelight_v3_investigator_alert_export_CL"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "Microsoft.OperationalInsights/workspaces/tables",
+            "apiVersion": "2022-10-01",
+            "name": "[concat(parameters('workspace'), '/Corelight_v3_investigator_agentic_triage_report_CL')]",
+            "dependsOn": [],
+            "properties": {
+                "plan": "Analytics",
+                "schema": {
+                    "name": "Corelight_v3_investigator_agentic_triage_report_CL",
+                    "columns": [
+                        {
+                            "name": "TimeGenerated",
+                            "type": "dateTime"
+                        },
+                        {
+                            "name": "report_id",
+                            "type": "string"
+                        },
+                        {
+                            "name": "tenant",
+                            "type": "string"
+                        },
+                        {
+                            "name": "entity",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "investigation_id",
+                            "type": "string"
+                        },
+                        {
+                            "name": "investigation_start_timestamp",
+                            "type": "real"
+                        },
+                        {
+                            "name": "investigation_end_timestamp",
+                            "type": "real"
+                        },
+                        {
+                            "name": "created_at",
+                            "type": "real"
+                        },
+                        {
+                            "name": "short_summary",
+                            "type": "string"
+                        },
+                        {
+                            "name": "detailed_assessment",
+                            "type": "string"
+                        },
+                        {
+                            "name": "key_findings",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "lux_verdict",
+                            "type": "string"
+                        },
+                        {
+                            "name": "next_steps",
+                            "type": "dynamic"
+                        },
+                        {
+                            "name": "entity_summary",
+                            "type": "string"
+                        },
+                        {
+                            "name": "detection_summary",
+                            "type": "string"
+                        },
+                        {
+                            "name": "isolate",
+                            "type": "boolean"
+                        }
+                    ]
+                },
+                "retentionInDays": -1,
+                "totalRetentionInDays": -1
+            }
+        },
+        {
+            "type": "Microsoft.Insights/dataCollectionRules",
+            "apiVersion": "2023-03-11",
+            "name": "[concat('dcr-corelight-', variables('workspaceDcr'), '-investigator_triage_report')]",
+            "location": "[parameters('workspace-location')]",
+            "dependsOn": [
+                "[resourceId('Microsoft.Insights/dataCollectionEndpoints', concat('dce-corelight-', variables('workspaceDcr')))]",
+                "[resourceId('Microsoft.OperationalInsights/workspaces/tables', parameters('workspace'), 'Corelight_v3_investigator_agentic_triage_report_CL')]"
+            ],
+            "tags": {
+                "corelight-log-type": "investigator_agentic_triage_report",
+                "solution": "Corelight"
+            },
+            "kind": "Direct",
+            "properties": {
+                "dataCollectionEndpointId": "[resourceId('Microsoft.Insights/dataCollectionEndpoints', concat('dce-corelight-', variables('workspaceDcr')))]",
+                "streamDeclarations": {
+                    "Custom-Corelight_v3_investigator_agentic_triage_report_CL": {
+                        "columns": [
+                            {
+                                "name": "report_id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "tenant",
+                                "type": "string"
+                            },
+                            {
+                                "name": "entity",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "investigation_id",
+                                "type": "string"
+                            },
+                            {
+                                "name": "investigation_start_timestamp",
+                                "type": "real"
+                            },
+                            {
+                                "name": "investigation_end_timestamp",
+                                "type": "real"
+                            },
+                            {
+                                "name": "created_at",
+                                "type": "real"
+                            },
+                            {
+                                "name": "short_summary",
+                                "type": "string"
+                            },
+                            {
+                                "name": "detailed_assessment",
+                                "type": "string"
+                            },
+                            {
+                                "name": "key_findings",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "lux_verdict",
+                                "type": "string"
+                            },
+                            {
+                                "name": "next_steps",
+                                "type": "dynamic"
+                            },
+                            {
+                                "name": "entity_summary",
+                                "type": "string"
+                            },
+                            {
+                                "name": "detection_summary",
+                                "type": "string"
+                            },
+                            {
+                                "name": "isolate",
+                                "type": "boolean"
+                            }
+                        ]
+                    }
+                },
+                "destinations": {
+                    "logAnalytics": [
+                        {
+                            "workspaceResourceId": "[parameters('resourceId')]",
+                            "name": "workspace"
+                        }
+                    ]
+                },
+                "dataFlows": [
+                    {
+                        "streams": [
+                            "Custom-Corelight_v3_investigator_agentic_triage_report_CL"
+                        ],
+                        "destinations": [
+                            "workspace"
+                        ],
+                        "transformKql": "source | extend TimeGenerated = iff(isnotnull(created_at), unixtime_seconds_todatetime(created_at), now())",
+                        "outputStream": "Custom-Corelight_v3_investigator_agentic_triage_report_CL"
+                    }
+                ]
+            }
         }
     ]
 }

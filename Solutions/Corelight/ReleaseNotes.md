@@ -1,5 +1,6 @@
 | **Version** | **Date Modified (DD-MM-YYYY)** | **Change History**                                                 |
 |-------------|--------------------------------|--------------------------------------------------------------------|
+| 3.3.3       | 11-12-2026                     | Added new **Parsers** (`corelight_investigator_alert_export`, `corelight_investigator_agentic_triage_report`) and **Data Connector** DCE/DCR resources for Investigator alert and Agentic Triage report exports |
 | 3.3.2       | 05-11-2026                     | Renamed "Shadow AI Detection" to "AI Detection & Response", updated **Parsers** (`yara_corelight`, `conn_agg`), **Data Connector** DCE/DCR schemas and **Corelight Data Insights** Workbook (conn_agg support) |
 | 3.3.1       | 24-09-2026                     | Added new **Parsers** (ML results, network performance, YARA) and **Watchlists**, updated **Data Connector** DCE/DCR resources, and enhanced **Corelight Data Insights** Workbook with anomaly, ML and shadow AI (GenAI) insights |
 | 3.3.0       | 18-08-2026                     | Updated **Data Connector** page for DCE/DCR based ingestion, added new **Parsers**, and updated **Workbooks** and **Analytic Rules** queries for the new table schema and field names |

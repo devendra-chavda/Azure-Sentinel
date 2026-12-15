@@ -1,0 +1,69 @@
+id: 8eee4fb3-3fab-47b9-b79d-f6e751d46eb6
+Function:
+  Title: Corelight Investigator Agentic Triage Report Events
+  Version: '1.0.0'
+  LastUpdated: '2026-12-11'
+Category: Microsoft Sentinel Parser
+FunctionName: corelight_investigator_agentic_triage_report
+FunctionAlias: corelight_investigator_agentic_triage_report
+FunctionQuery: |
+    let dummy_table = datatable(TimeGenerated: datetime, report_id: string) [];
+    let corelight_investigator_agentic_triage_report = view () {
+        union isfuzzy=true Corelight_v3_investigator_agentic_triage_report_CL, dummy_table
+        | summarize arg_max(TimeGenerated, *) by report_id
+        | extend
+            entity = todynamic(column_ifexists("entity", dynamic(null))),
+            key_findings = todynamic(column_ifexists("key_findings", dynamic(null))),
+            next_steps = todynamic(column_ifexists("next_steps", dynamic(null))),
+            tenant = tostring(column_ifexists("tenant", "")),
+            investigation_id = tostring(column_ifexists("investigation_id", "")),
+            investigation_start_timestamp = todouble(column_ifexists("investigation_start_timestamp", real(null))),
+            investigation_end_timestamp = todouble(column_ifexists("investigation_end_timestamp", real(null))),
+            created_at = todouble(column_ifexists("created_at", real(null))),
+            short_summary = tostring(column_ifexists("short_summary", "")),
+            detailed_assessment = tostring(column_ifexists("detailed_assessment", "")),
+            lux_verdict = tostring(column_ifexists("lux_verdict", "")),
+            entity_summary = tostring(column_ifexists("entity_summary", "")),
+            detection_summary = tostring(column_ifexists("detection_summary", "")),
+            isolate = tobool(column_ifexists("isolate", bool(null)))
+        | extend
+            entity_id = tostring(entity.entity_id),
+            entity_name = tostring(entity.entity_name),
+            entity_type = tostring(entity.entity_type),
+            entity_category = tostring(entity.entity_category),
+            investigation_start_time = unixtime_seconds_todatetime(investigation_start_timestamp),
+            investigation_end_time = unixtime_seconds_todatetime(investigation_end_timestamp),
+            report_created_time = unixtime_seconds_todatetime(created_at),
+            key_findings_count = array_length(key_findings),
+            next_steps_count = array_length(next_steps)
+        | extend
+            EventVendor = "Corelight",
+            EventProduct = "CorelightInvestigator",
+            EventType = "investigator_agentic_triage_report"
+        | project
+            TimeGenerated,
+            report_id,
+            tenant,
+            investigation_id,
+            entity_id,
+            entity_name,
+            entity_type,
+            entity_category,
+            investigation_start_time,
+            investigation_end_time,
+            report_created_time,
+            lux_verdict,
+            isolate,
+            short_summary,
+            detailed_assessment,
+            entity_summary,
+            detection_summary,
+            key_findings,
+            key_findings_count,
+            next_steps,
+            next_steps_count,
+            EventVendor,
+            EventProduct,
+            EventType
+    };
+    corelight_investigator_agentic_triage_report

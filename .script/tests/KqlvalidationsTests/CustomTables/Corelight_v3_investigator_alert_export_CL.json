@@ -1,0 +1,97 @@
+{
+  "Name": "Corelight_v3_investigator_alert_export_CL",
+  "Properties": [
+    {
+      "Name": "TimeGenerated",
+      "Type": "DateTime"
+    },
+    {
+      "Name": "alert_id",
+      "Type": "String"
+    },
+    {
+      "Name": "alert_to_detection_url",
+      "Type": "String"
+    },
+    {
+      "Name": "alert_entity",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "alert_info",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "alert_keys",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "alert_timestamp",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "detection_method",
+      "Type": "String"
+    },
+    {
+      "Name": "event_ids",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "false_positive",
+      "Type": "Bool"
+    },
+    {
+      "Name": "mitre_tactics",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "mitre_techniques",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "related_entities",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "related_alert_entities",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "score",
+      "Type": "Int"
+    },
+    {
+      "Name": "severity",
+      "Type": "Real"
+    },
+    {
+      "Name": "tenant",
+      "Type": "String"
+    },
+    {
+      "Name": "anomaly",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "ml",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "notice",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "suricata_corelight",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "yara_corelight",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "Type",
+      "Type": "String"
+    }
+  ]
+}

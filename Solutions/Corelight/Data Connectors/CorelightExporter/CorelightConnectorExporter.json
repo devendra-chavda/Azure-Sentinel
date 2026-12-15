@@ -399,6 +399,14 @@
       "lastDataReceivedQuery": "Corelight_v3_intel_CL\n\t| summarize Time=max(TimeGenerated)\n\t| where isnotempty(Time)"
     },
     {
+      "name": "corelight_investigator_agentic_triage_report",
+      "lastDataReceivedQuery": "Corelight_v3_investigator_agentic_triage_report_CL\n\t| summarize Time=max(TimeGenerated)\n\t| where isnotempty(Time)"
+    },
+    {
+      "name": "corelight_investigator_alert_export",
+      "lastDataReceivedQuery": "Corelight_v3_investigator_alert_export_CL\n\t| summarize Time=max(TimeGenerated)\n\t| where isnotempty(Time)"
+    },
+    {
       "name": "corelight_ipsec",
       "lastDataReceivedQuery": "Corelight_v3_ipsec_CL\n\t| summarize Time=max(TimeGenerated)\n\t| where isnotempty(Time)"
     },

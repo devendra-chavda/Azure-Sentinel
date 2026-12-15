@@ -1,0 +1,73 @@
+{
+  "Name": "Corelight_v3_investigator_agentic_triage_report_CL",
+  "Properties": [
+    {
+      "Name": "TimeGenerated",
+      "Type": "DateTime"
+    },
+    {
+      "Name": "report_id",
+      "Type": "String"
+    },
+    {
+      "Name": "tenant",
+      "Type": "String"
+    },
+    {
+      "Name": "entity",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "investigation_id",
+      "Type": "String"
+    },
+    {
+      "Name": "investigation_start_timestamp",
+      "Type": "Real"
+    },
+    {
+      "Name": "investigation_end_timestamp",
+      "Type": "Real"
+    },
+    {
+      "Name": "created_at",
+      "Type": "Real"
+    },
+    {
+      "Name": "short_summary",
+      "Type": "String"
+    },
+    {
+      "Name": "detailed_assessment",
+      "Type": "String"
+    },
+    {
+      "Name": "key_findings",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "lux_verdict",
+      "Type": "String"
+    },
+    {
+      "Name": "next_steps",
+      "Type": "Dynamic"
+    },
+    {
+      "Name": "entity_summary",
+      "Type": "String"
+    },
+    {
+      "Name": "detection_summary",
+      "Type": "String"
+    },
+    {
+      "Name": "isolate",
+      "Type": "Bool"
+    },
+    {
+      "Name": "Type",
+      "Type": "String"
+    }
+  ]
+}

@@ -70,6 +70,8 @@
     "Parsers/corelight_http_red.yaml",
     "Parsers/corelight_icmp_specific_tunnels.yaml",
     "Parsers/corelight_intel.yaml",
+    "Parsers/corelight_investigator_agentic_triage_report.yaml",
+    "Parsers/corelight_investigator_alert_export.yaml",
     "Parsers/corelight_ipsec.yaml",
     "Parsers/corelight_irc.yaml",
     "Parsers/corelight_iso_cotp.yaml",
@@ -284,7 +286,7 @@
     "Hunting Queries/CorelightRepetitiveDnsFailures.yaml"
   ],
   "BasePath": "C:/Github/Azure-Sentinel/Solutions/Corelight",
-  "Version": "3.3.2",
+  "Version": "3.3.3",
   "Metadata": "SolutionMetadata.json",
   "TemplateSpec": true,
   "Is1Pconnector": false
